@@ -1,0 +1,42 @@
+Test Script
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.concurrent.TimeUnit;
+public class Ex2 {
+public static void main(String[] args) {
+System.setProperty("webdriver.chrome.driver", "D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+try {
+// Using get() method to open Google
+driver.get("https://www.google.com");
+System.out.println("Title using get(): " + driver.getTitle());
+TimeUnit.SECONDS.sleep(3);
+// Using navigate().to() to open Selenium website
+driver.navigate().to("https://www.selenium.dev/");
+System.out.println("Navigated to Selenium Dev Page");
+System.out.println("Title: " + driver.getTitle());
+TimeUnit.SECONDS.sleep(3);
+// Navigate back to Google
+driver.navigate().back();
+System.out.println("Back to Google");
+TimeUnit.SECONDS.sleep(3);
+4
+// Navigate forward to Selenium Dev Page
+driver.navigate().forward();
+System.out.println("Forward to Selenium Dev Page");
+TimeUnit.SECONDS.sleep(3);
+// Refresh the Selenium page
+driver.navigate().refresh();
+System.out.println("Page refreshed");
+// Get some details about the page
+System.out.println("Current URL: " + driver.getCurrentUrl());
+System.out.println("Page Source Length: " + driver.getPageSource().length());
+}
+catch (Exception e) {
+e.printStackTrace();
+}
+finally {
+driver.quit();
+}
+}
+}

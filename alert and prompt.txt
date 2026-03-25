@@ -1,0 +1,62 @@
+Testing Webpage (sample1.html)
+<html>
+<body>
+<h1><center>Alerts in Selenium</center></h1>
+<div align="center"><button id="alert" onclick="myFunction()">
+Display Alert</button></div><br>
+<div align="center"><button id="prompt" onclick="myFunction1()">
+Display Prompt</button></div><br>
+<script>
+function myFunction()
+{
+alert("This is a Selenium alert box!");
+}
+function myFunction1()
+{
+var person = prompt("How are you today?", "Fine/Not Fine");
+}
+</script>
+</body>
+</html>
+17
+Test Script
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.concurrent.TimeUnit;
+public class Ex7 {
+public static void main(String[] args) throws InterruptedException {
+System.setProperty("webdriver.chrome.driver","D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+driver.get("file:///D:/sample1.html");
+TimeUnit.SECONDS.sleep(2);
+driver.findElement(By.id("alert")).click();
+TimeUnit.SECONDS.sleep(2);
+Alert alertbox = driver.switchTo().alert();
+String alerttext = alertbox.getText();
+System.out.println(alerttext);
+alertbox.accept();
+TimeUnit.SECONDS.sleep(2);
+System.out.println("PROMPT BUTTON");
+driver.findElement(By.id("prompt")).click();
+Alert promtalert = driver.switchTo().alert();
+String promttext = promtalert.getText();
+System.out.println("Prompt Text: " + promttext);
+TimeUnit.SECONDS.sleep(2);
+if(promttext.equalsIgnoreCase("How are you toda?")){
+System.out.println("Exact match with the prompt text");
+TimeUnit.SECONDS.sleep(2);
+promtalert.accept();
+driver.navigate().to("https://www.google.com/");
+TimeUnit.SECONDS.sleep(2);
+}
+else{
+}
+System.out.println("Not Exact match with the prompt text");
+promtalert.dismiss();
+driver.navigate().to("https://www.tutorialspoint.com/");
+TimeUnit.SECONDS.sleep(2);
+driver.quit();
+}
+}

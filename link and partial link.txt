@@ -1,0 +1,44 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.concurrent.TimeUnit;
+public class Ex4 {
+public static void main(String[] args) {
+System.setProperty("webdriver.chrome.driver", "D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+try {
+driver.get("https://www.google.com");
+TimeUnit.SECONDS.sleep(2);
+try {
+WebElement linkByText = driver.findElement(By.linkText("Gmail"));
+System.out.println("Found link with full text: " +
+linkByText.getText());
+linkByText.click();
+TimeUnit.SECONDS.sleep(2);
+driver.navigate().back();
+}
+catch (Exception e) {
+System.out.println("Full link text not found: " + e.getMessage());
+}
+9
+try {
+}
+WebElement linkByPartialText =
+driver.findElement(By.partialLinkText("Gm"));
+System.out.println("Found link with partial text: " +
+linkByPartialText.getText());
+linkByPartialText.click();
+TimeUnit.SECONDS.sleep(2); // Allow time for navigation
+catch (Exception e) {
+System.out.println("Partial link text not found: " + e.getMessage());
+}
+}
+catch (Exception e) {
+System.out.println("Error: " + e.getMessage());
+}
+finally {
+driver.quit();
+}
+}
+}

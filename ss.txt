@@ -1,0 +1,29 @@
+Test Script
+import java.io.File;
+import java.io.IOException;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.io.FileHandler;
+import java.util.concurrent.TimeUnit;
+public class Ex8 {
+public static void main(String[] args) throws InterruptedException {
+System.setProperty("webdriver.chrome.driver","D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+driver.get("https://www.sciencedaily.com/");
+TimeUnit.SECONDS.sleep(2);
+TakesScreenshot ts =((TakesScreenshot)driver);
+File SrcFile=ts.getScreenshotAs(OutputType.FILE);
+File destFile = new File("D:\\img.PNG");
+TimeUnit.SECONDS.sleep(2);
+System.out.println("Screenshot taken successfully and stored in "+destFile);
+try{
+}
+FileHandler.copy(SrcFile, destFile);
+20
+catch (IOException e){
+}
+driver.quit();
+}
+}

@@ -1,0 +1,37 @@
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.concurrent.TimeUnit;
+public class Ex6 {
+public static void main(String[] args) {
+System.setProperty("webdriver.chrome.driver", "D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+try {
+driver.get("https://www.tpointtech.com/");
+System.out.println("Navigated to Tpoint Tech website.");
+JavascriptExecutor js = (JavascriptExecutor) driver;
+// Scroll down by 4550 pixels
+js.executeScript("window.scrollBy(0,4550)");
+System.out.println("Scrolled down by 4550 pixels.");
+TimeUnit.SECONDS.sleep(2);
+// Display an alert message
+js.executeScript("alert('Welcome to Javatpoint');");
+System.out.println("Displayed alert: 'Welcome to Javatpoint'.");
+TimeUnit.SECONDS.sleep(3);
+driver.switchTo().alert().accept();
+TimeUnit.SECONDS.sleep(3);
+15
+System.out.println("Pressed Ok");
+// Scroll back to the top
+js.executeScript("window.scrollTo(0, 0)");
+System.out.println("Scrolled back to the top.");
+TimeUnit.SECONDS.sleep(2);
+}
+catch (Exception e) {
+System.out.println("An error occurred: " + e.getMessage());
+}
+finally {
+driver.quit();
+}
+}
+}

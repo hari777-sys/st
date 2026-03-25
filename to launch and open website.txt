@@ -1,0 +1,18 @@
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.concurrent.TimeUnit;
+public class Ex1 {
+public static void main(String[] args) {
+System.setProperty("webdriver.chrome.driver", "D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+try {
+driver.get("https://en.wikipedia.org/");
+TimeUnit.SECONDS.sleep(3);
+System.out.println("Page Title: " + driver.getTitle());
+driver.quit();
+}
+catch (Exception e) {
+e.printStackTrace();
+}
+}
+}

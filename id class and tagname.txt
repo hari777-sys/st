@@ -1,0 +1,29 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.concurrent.TimeUnit;
+public class Ex3 {
+public static void main(String[] args) {
+System.setProperty("webdriver.chrome.driver", "D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+try {
+driver.get("https://www.wikipedia.org/");
+TimeUnit.SECONDS.sleep(5);
+WebElement searchBox = driver.findElement(By.id("searchInput"));
+System.out.println("Found by ID: " + searchBox.getTagName());
+WebElement heading = driver.findElement(By.tagName("h1"));
+System.out.println("Found by Tag: " + heading.getAttribute("textContent"));
+WebElement languageLink = driver.findElement(By.className
+("central-featured-lang"));
+System.out.println("Found by Class: " + languageLink.getText());
+}
+catch (Exception e) {
+System.out.println("Error: " + e.getMessage());
+7
+}
+finally {
+driver.quit();
+}
+}
+}

@@ -1,0 +1,41 @@
+Program (Calculator.java)
+public class Calculator {
+public static int add(int number1, int number2){
+return number1 + number2;
+}
+public static int sub(int number1, int number2){
+return number1 - number2;
+}
+public static int mul(int number1, int number2){
+return number1 * number2;
+}
+public static int div(int number1, int number2){
+return number1 / number2;
+}
+}
+25
+JUnit Program (CalculatorTest.java)
+importstatic org.junit.Assert.assertEquals;
+import org.junit.jupiter.api.Test;
+class CalculatorTest {
+@Test
+void testadd()
+{
+assertEquals("error", 15, Calculator.add(10,5));
+}
+@Test
+void testsub()
+{
+assertEquals("error", 8, Calculator.sub(10,2));
+}
+@Test
+void testmul()
+{
+assertEquals("error", 20, Calculator.mul(10,2));
+}
+@Test
+void testdiv()
+{
+assertEquals("error", 5, Calculator.div(10,2));
+}
+}

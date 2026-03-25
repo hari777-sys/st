@@ -1,0 +1,86 @@
+Testing Webpage (sample2.html)
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Page</title>
+<script>
+function validateLogin() {
+var email = document.getElementById("email").value;
+var password = document.getElementById("password").value;
+var message = document.getElementById("msg");
+var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+var isEmailInvalid = !emailPattern.test(email);
+var isPasswordInvalid = password.length < 6;
+if (isEmailInvalid && isPasswordInvalid) {
+message.innerHTML = "Invalid email format and password must be at least
+6 characters.";
+return false; }
+27
+else if (isEmailInvalid) {
+message.innerHTML = "Invalid email format.";
+return false;
+}
+else if (isPasswordInvalid) {
+message.innerHTML = "Password must be at least 6 characters long.";
+return false;
+}
+message.innerHTML = "Login Successful!";
+return false; // Stop form submission for testing purposes
+}
+</script>
+</head>
+<body>
+<h2>Login Form</h2>
+<form onsubmit="return validateLogin();">
+Email : <input type="text" id="email"><br><br>
+Password : <input type="password" id="password"><br><br>
+<input type="submit" value="Login">
+</form>
+<p id="msg"></p>
+</body>
+Test Script
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+public class Ex11 {
+static WebDriver driver;
+public static void main(String[] args) throws Exception{
+System.setProperty("webdriver.chrome.driver", "D:\\chromedriver.exe");
+driver = new ChromeDriver();
+driver.get("file:///D:/sample2.html");
+System.out.println("Starting test cases to validate login functionality...");
+executeTest("test@example.com", "Pass1234", "Login Successful!", "Test Case 1");
+executeTest("test@example.com", "1245", "Password must be at least 6 characters long.",
+"Test Case 2");
+executeTest("invalidemail.com", "Pass1234", "Invalid email format.", "Test Case 3");
+28
+executeTest("tesple.com", "12125", "Invalid email format and password must be at least 6
+characters.", "Test Case 4");
+executeTest("testexample.com", "Pass1234", "Login Successful!", "Test Case 5");
+driver.quit();
+}
+public static void executeTest(String email, String password, String expected,
+String testName) throws Exception {
+WebElement emailBox=driver.findElement(By.id("email"));
+WebElement passBox=driver.findElement(By.id("password"));
+WebElement loginBtn=driver.findElement(By.xpath("//input[@type='submit']"));
+emailBox.clear();
+passBox.clear();
+emailBox.sendKeys(email);
+passBox.sendKeys(password);
+loginBtn.click();
+Thread.sleep(1000);
+String actual = driver.findElement(By.id("msg")).getText();
+System.out.println(testName);
+System.out.println("Expected : " + expected);
+System.out.println("Actual : " + actual);
+if (actual.equals(expected)) {
+System.out.println("Result : PASS");
+}
+else {
+}
+System.out.println("Result : FAIL");
+System.out.println(" ");
+}
+}

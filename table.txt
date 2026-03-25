@@ -1,0 +1,62 @@
+Testing Webpage (table.html)
+<html>
+<body>
+<h2>Student Details</h2>
+<table id="shopping" border=1>
+<tr>
+<th>Student Name</th>
+<th>Roll No</th>
+<th>Year</th>
+</tr>
+<tr>
+<td>Arun</td>
+<td>101</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Bala</td>
+<td>102</td>
+<td>I</td>
+</tr>
+22
+<tr>
+<td>Kumar</td>
+<td>103</td>
+<td>I</td>
+</tr>
+</table>
+</body>
+</html>
+Test Script
+import java.util.List;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.concurrent.TimeUnit;
+public class Ex9 {
+public static void main(String[] args) throws InterruptedException{
+System.setProperty("webdriver.chrome.driver","D:\\chromedriver.exe");
+WebDriver driver = new ChromeDriver();
+driver.get("file:///D:/table.html");
+WebElement table = driver.findElement(By.id("shopping"));
+TimeUnit.SECONDS.sleep(4);
+List<WebElement> row= table.findElements(By.tagName("tr"));
+for (WebElement r : row) {
+List<WebElement> column = r.findElements(By.tagName("th"));
+for(WebElement c : column) {
+System.out.print(c.getText() + "\t\t");
+}
+}
+List<WebElement> rows = table.findElements(By.tagName("tr"));
+for (WebElement r : rows) {
+List<WebElement> columns = r.findElements(By.tagName("td"));
+for(WebElement c : columns) {
+System.out.print(c.getText() + "\t\t\t");
+}
+System.out.println();
+}
+TimeUnit.SECONDS.sleep(2);
+driver.quit();
+}
+}
